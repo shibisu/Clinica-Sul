@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Menu from '../components/Menu';
 import Cabecalho from '../components/Cabecalho';
 import { useClinica } from '../hooks/UseClinica';
@@ -27,6 +27,17 @@ export function Agendamentos() {
   const [medicoFiltro, setMedicoFiltro] = useState('');
   const [aviso, setAviso] = useState('');
   const [feriadoTexto, setFeriadoTexto] = useState('');
+  const [feriadoAtual, setFeriadoAtual] = useState(null);
+
+  useEffect(() => {
+  if (!aviso) return;
+
+  const timer = setTimeout(() => {
+    setAviso('');
+  }, 4000);
+
+  return () => clearTimeout(timer);
+}, [aviso]);
 
   const filtrados = agendamentos.filter(
     (a) => !medicoFiltro || a.medicoId === medicoFiltro || a.medicoNome === medicoFiltro
@@ -35,11 +46,13 @@ export function Agendamentos() {
   async function handleDataChange(novaData) {
     setForm((prev) => ({ ...prev, data: novaData }));
     setFeriadoTexto('');
+    setFeriadoAtual(null);
     if (!novaData) return;
 
     try {
       const feriado = await verificarFeriadoPorData(novaData);
       if (feriado) {
+        setFeriadoAtual(feriado);
         setFeriadoTexto(`Atenção: ${novaData} é feriado (${feriado.name}).`);
       }
     } catch {
@@ -59,19 +72,23 @@ export function Agendamentos() {
       return;
     }
 
-    const conflito = agendamentos.some(
-      (a) =>
-        a.id !== editId &&
-        a.status !== 'Cancelada' &&
-        a.data === form.data &&
-        a.horario === form.horario &&
-        (a.medicoId === med.id || a.medicoNome === med.nome)
-    );
+  const itemConflito = agendamentos.find(
+  (a) =>
+    String(a.id) !== String(editId) &&
+    a.status !== 'Cancelada' &&
+    a.data === form.data &&
+    (a.horario || '').slice(0, 5) === (form.horario || '').slice(0, 5) &&
+    String(a.medicoId) === String(med.id)
+);
 
-    if (conflito) {
-      setAviso('Esse médico já tem consulta marcada nessa data e horário.');
-      return;
-    }
+if (itemConflito) {
+  setAviso(
+    `Conflito com consulta de ${itemConflito.pacienteNome} em ${itemConflito.data} às ${itemConflito.horario} (${itemConflito.status}).`
+  );
+  return;
+}
+
+    const obsFeriado = feriadoAtual ? ` (Atenção: feriado — ${feriadoAtual.name})` : '';
 
     const dados = {
       pacienteId: pac.id,
@@ -85,15 +102,16 @@ export function Agendamentos() {
 
     if (editId) {
       updateAgendamento(editId, dados);
-      setAviso('Consulta atualizada.');
+      setAviso(`Consulta atualizada.${obsFeriado}`);
     } else {
       addAgendamento(dados);
-      setAviso('Consulta agendada.');
+      setAviso(`Consulta agendada.${obsFeriado}`);
     }
 
     setForm(VAZIO);
     setEditId(null);
     setFeriadoTexto('');
+    setFeriadoAtual(null);
   }
 
   function handleEditar(item) {
