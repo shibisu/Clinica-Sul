@@ -1,0 +1,305 @@
+
+/* MENU LATERAL */
+
+.menu {
+  width: 260px;
+  min-height: 100vh;
+  background-color: #351923;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* MARCA */
+
+.menu-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 35px;
+  border-bottom: 1px solid #593541;
+}
+
+.menu-logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background-color: #8f405b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.menu-marca h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+  color: #ffffff;
+}
+
+.menu-marca span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #d3b9c2;
+}
+
+/* NAVEGAÇÃO */
+
+.menu-navegacao {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-titulo {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #b99da7;
+  margin: 0 0 12px 10px;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #e3d4da;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #50303c;
+}
+
+.menu-item.ativo {
+  background-color: #91445f;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.menu-icone {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* PERFIL */
+
+.menu-perfil {
+  margin-top: auto;
+  padding: 20px 5px 5px;
+  border-top: 1px solid #593541;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perfil-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #b56a83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.menu-perfil strong,
+.menu-perfil span {
+  display: block;
+}
+
+.menu-perfil strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.menu-perfil span {
+  font-size: 11px;
+  color: #d3b9c2;
+  margin-top: 4px;
+}
+
+
+/* CABEÇALHO */
+.cabecalho {
+    padding: 30px;
+}
+
+.cabecalho h1 {
+    color: #28745b;
+    margin-bottom: 10px;
+}
+
+.cabecalho p {
+    color: #687a72;
+}
+
+/* CONTEÚDO */
+main {
+    padding: 30px;
+}
+
+main h2 {
+    margin-bottom: 12px;
+    color: #28745b;
+}
+
+main p {
+    color: #52645d;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cabecalho,
+    main {
+        padding: 20px;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    color: #52645d;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #28745b;
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+main form {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+main form label {
+  font-weight: bold;
+  color: #52645d;
+}
+
+main form input,
+main form select {
+  padding: 12px;
+  border: 1px solid #d5dfd9;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+main form input:focus,
+main form select:focus {
+  border-color: #28745b;
+}
+
+
+main form button,
+.lista-pacientes button,
+.lista-medicos button,
+.lista-consultas button {
+  background-color: #28745b;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+main form button:hover,
+.lista-pacientes button:hover,
+.lista-medicos button:hover,
+.lista-consultas button:hover {
+  background-color: #1e5c47;
+}
+
+/* LISTAS DE CADASTROS */
+.lista-pacientes,
+.lista-medicos,
+.lista-consultas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.paciente-item,
+.medico-item,
+.consulta-item {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.paciente-item button,
+.medico-item button,
+.consulta-item button {
+  margin-right: 10px;
+}
+.paciente-item button:last-child,
+.medico-item button:last-child,
+.consulta-item button:last-child {
+  background-color: #dc3545;
+}
+
+.paciente-item button:last-child:hover,
+.medico-item button:last-child:hover,
+.consulta-item button:last-child:hover {
+  background-color: #b02a37;
+}
