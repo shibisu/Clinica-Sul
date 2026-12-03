@@ -1,49 +1,27 @@
-import { useState } from 'react'
-import './App.css'
-import Menu from './components/Menu'
-import Cabecalho from './components/Cabecalho'
-import Inicio from './pages/Inicio'
-import Pacientes from './pages/Pacientes'
-import Medicos from './pages/Medicos'
-import Agendamentos from './pages/Agendamentos'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import './App.css';
+import { ClinicProvider } from './contexts/ClinicaContext';
+import { PrivateRoute } from './routes/PrivanteRoute';
+import { Login } from './pages/Login';
+import { Inicio } from './pages/Inicio';
+import { Pacientes } from './pages/Pacientes';
+import { Medicos } from './pages/Medicos';
+import { Agendamentos } from './pages/Agendamentos';
 
-function App() {
-  const [paginaAtual, setPaginaAtual] = useState("inicio")
-
-  
-
-   function renderizarPagina() {
-
-       if (paginaAtual === "inicio") {
-        return <Inicio onMudarPagina={setPaginaAtual} />
-    }
-
-        if (paginaAtual === "paciente") {
-            return <Pacientes />
-        }
-
-        if (paginaAtual === "doutor") {
-            return <Medicos />
-        }
-
-        if (paginaAtual === "consulta") {
-            return <Agendamentos />
-        }
-    }
-
-    return (
-        <>
-            <Menu
-              paginaAtual={paginaAtual}
-              onMudarPagina={setPaginaAtual}/>
-              
-             <Cabecalho titulo="Clínica Sul" />
-
-            <main>
-                {renderizarPagina()}
-            </main>
-        </>
-    )
+export function App() {
+  return (
+    <ClinicProvider>
+      <BrowserRouter>
+        <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<PrivateRoute><Inicio /></PrivateRoute>} />
+        <Route path="/pacientes" element={<PrivateRoute><Pacientes /></PrivateRoute>} />
+        <Route path="/medicos" element={<PrivateRoute><Medicos /></PrivateRoute>} />
+        <Route path="/agendamentos" element={<PrivateRoute><Agendamentos /></PrivateRoute>} />
+        </Routes>
+      </BrowserRouter>
+    </ClinicProvider>
+  );
 }
 
-export default App
+export default App;

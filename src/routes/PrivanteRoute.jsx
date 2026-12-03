@@ -1,21 +1,10 @@
 import { Navigate } from 'react-router-dom';
-import { UseClinic } from '../hooks/UseClinica';
+import { useClinica } from '../hooks/UseClinica';
 
 export function PrivateRoute({ children }) {
-  const { isAuthenticated } = UseClinic();
+  const { isAuthenticated, user } = useClinica();
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
-}import { Navigate } from 'react-router-dom';
-import { UseClinica } from '../hooks/UseClinica';
-
-export function PrivateRoute({ children }) {
-  const { isAuthenticated } = UseClinica();
-
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !user) {
     return <Navigate to="/login" replace />;
   }
 

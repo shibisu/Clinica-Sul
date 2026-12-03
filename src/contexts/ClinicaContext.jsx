@@ -13,6 +13,9 @@ import {
 
 export const ClinicContext = createContext({});
 
+const ADM_EMAIL = 'igor.pereira3@alunos.sc.senac.br';
+const ADM_SENHA = '1234567';
+
 function formatarNomePorEmail(email) {
   const parteLocal = email.split('@')[0] || 'Operador';
   const partes = parteLocal
@@ -38,13 +41,12 @@ function formatarNomePorEmail(email) {
 }
 
 export function ClinicProvider({ children }) {
-
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem(STORAGE_KEYS.USER);
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
- const [pacientes, setPacientes] = useState(() =>
+  const [pacientes, setPacientes] = useState(() =>
     getStorageData(STORAGE_KEYS.PACIENTES, D_Pacientes)
   );
   const [medicos, setMedicos] = useState(() =>
@@ -54,7 +56,6 @@ export function ClinicProvider({ children }) {
     getStorageData(STORAGE_KEYS.AGENDAMENTOS, D_Agendamentos)
   );
 
-  
   useEffect(() => {
     setStorageData(STORAGE_KEYS.PACIENTES, pacientes);
   }, [pacientes]);
@@ -67,19 +68,21 @@ export function ClinicProvider({ children }) {
     setStorageData(STORAGE_KEYS.AGENDAMENTOS, agendamentos);
   }, [agendamentos]);
 
-  // --- LOGIN / LOGOUT ---
   function login(email, senha) {
-    if (!email.trim() || !senha.trim()) {
-      throw new Error('Preencha e-mail e senha para entrar.');
+    const emailLimpo = email.trim().toLowerCase();
+    const senhaLimpa = senha.trim();
+
+    if (emailLimpo !== ADM_EMAIL || senhaLimpa !== ADM_SENHA) {
+      throw new Error('E-mail ou senha de administrador inválidos.');
     }
 
-    const { nome, iniciais } = formatarNomePorEmail(email.trim());
+    const { nome, iniciais } = formatarNomePorEmail(emailLimpo);
 
     const userData = {
       nome,
       iniciais,
       cargo: 'Administrador',
-      email: email.trim(),
+      email: emailLimpo,
     };
 
     setUser(userData);
@@ -91,7 +94,6 @@ export function ClinicProvider({ children }) {
     removeStorageData(STORAGE_KEYS.USER);
   }
 
-  // --- CRUD PACIENTES ---
   function addPaciente(novoPaciente) {
     const registro = { ...novoPaciente, id: String(Date.now()) };
     setPacientes((prev) => [registro, ...prev]);
@@ -108,7 +110,6 @@ export function ClinicProvider({ children }) {
     setPacientes((prev) => prev.filter((item) => item.id !== id));
   }
 
-  // --- CRUD MÉDICOS ---
   function addMedico(novoMedico) {
     const registro = { ...novoMedico, id: String(Date.now()) };
     setMedicos((prev) => [registro, ...prev]);
@@ -125,7 +126,6 @@ export function ClinicProvider({ children }) {
     setMedicos((prev) => prev.filter((item) => item.id !== id));
   }
 
-  // --- CRUD AGENDAMENTOS ---
   function addAgendamento(novoAgendamento) {
     const registro = { ...novoAgendamento, id: String(Date.now()) };
     setAgendamentos((prev) => [registro, ...prev]);

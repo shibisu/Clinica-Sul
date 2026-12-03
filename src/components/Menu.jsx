@@ -1,18 +1,30 @@
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useClinica } from '../hooks/UseClinica';
 
-function Menu({ paginaAtual, onMudarPagina }) {
-  const paginas = [
-    { id: "inicio", nome: "Dashboard", icone: "▦" },
-    { id: "paciente", nome: "Pacientes", icone: "♙" },
-    { id: "doutor", nome: "Médicos", icone: "⚕" },
-    { id: "consulta", nome: "Agendamentos", icone: "▣" }
+function Menu() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { user, logout } = useClinica();
+
+  const itens = [
+    { rota: '/', nome: 'Início', icone: '' },
+    { rota: '/pacientes', nome: 'Pacientes', icone: '' },
+    { rota: '/medicos', nome: 'Médicos', icone: '' },
+    { rota: '/agendamentos', nome: 'Agendamentos', icone: '' },
   ];
+
+  const nomeExibido = user?.nome || user?.email || 'Usuário';
+  const iniciais = nomeExibido.slice(0, 2).toUpperCase();
+
+  function handleSair() {
+    if (logout) logout();
+    navigate('/login');
+  }
 
   return (
     <aside className="menu">
-
       <div className="menu-marca">
         <div className="menu-logo">CS</div>
-
         <div>
           <h2>Clínica Sul</h2>
           <span>GESTÃO DE CLÍNICA</span>
@@ -21,32 +33,28 @@ function Menu({ paginaAtual, onMudarPagina }) {
 
       <nav className="menu-navegacao">
         <p className="menu-titulo">MENU PRINCIPAL</p>
-
-        {paginas.map((pagina) => (
+        {itens.map((item) => (
           <button
-            key={pagina.id}
-            className={
-              paginaAtual === pagina.id
-                ? "menu-item ativo"
-                : "menu-item"
-            }
-            onClick={() => onMudarPagina(pagina.id)}
+            key={item.rota}
+            type="button"
+            className={pathname === item.rota ? 'menu-item ativo' : 'menu-item'}
+            onClick={() => navigate(item.rota)}
           >
-            <span className="menu-icone">{pagina.icone}</span>
-            {pagina.nome}
+            <span className="menu-icone">{item.icone}</span>
+            {item.nome}
           </button>
         ))}
       </nav>
 
       <div className="menu-perfil">
-        <div className="perfil-avatar">US</div>
-
+        <div className="perfil-avatar">{iniciais}</div>
         <div>
-          <strong>Usuário</strong>
-          <span>Administrador</span>
+          <strong>{nomeExibido}</strong>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={handleSair}>
+            Sair
+          </button>
         </div>
       </div>
-
     </aside>
   );
 }
