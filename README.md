@@ -110,7 +110,7 @@ Inicie o servidor de desenvolvimento:
 npm run dev
 
 
-Acesse no navegador o endereço exibido no terminal (geralmente http://localhost:5173).
+Acesse no navegador o endereço exibido no terminal.
 
 Build de Produção
 
